@@ -359,7 +359,7 @@ h1{
       $("sub").textContent = "Video access unlock hone se pehle countdown poora hone dein";
       const g = await api("/api/gate/start", {method:"POST", body:{code}});
       gateId = g.gate_id;
-      startTimer(g.timer_seconds || info.timer_seconds || 10);
+      startTimer(g.timer_seconds || info.timer_seconds || 3);
     } catch(e) {
       $("title").textContent = e.status === 404 || e.status === 410 ? "Video available nahi hai" : "Kuch gadbad ho gayi";
       $("sub").textContent = e.message;
